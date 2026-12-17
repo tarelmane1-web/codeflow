@@ -1,0 +1,62 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#0a1929;color:#e2e8f0;min-height:100vh;padding:20px;padding-bottom:100px}
+.hidden{display:none!important}
+.splash{position:fixed;top:0;left:0;width:100%;height:100%;background:#0a1929;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.5s}
+.splash.fade{opacity:0}
+.splash-logo{font-size:80px}
+.splash h1{color:#0ea5e9;font-size:40px;margin:10px}
+.splash p{color:#0ea5e9;font-size:16px}
+header{text-align:center;padding:20px;background:linear-gradient(135deg,#0ea5e9,#06b6d4);border-radius:12px;margin-bottom:20px}
+header h1{font-size:28px}
+section{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:20px}
+h2{color:#38bdf8;margin-bottom:15px}
+input,textarea{width:100%;padding:12px;margin-bottom:10px;background:#0a1929;border:1px solid #334155;border-radius:8px;color:#e2e8f0;font-size:14px}
+textarea{min-height:80px}
+button{width:100%;padding:12px;background:linear-gradient(135deg,#0ea5e9,#06b6d4);color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin-top:5px}
+.card{background:#0a1929;padding:15px;border-radius:10px;margin-bottom:12px;border-right:4px solid #0ea5e9}
+.card h3{color:#38bdf8;margin-bottom:8px}
+.card p{font-size:13px;color:#94a3b8;margin:5px 0}
+.notes{background:#1e293b;padding:8px;border-radius:6px;font-size:12px;margin-top:8px}
+.prog-bar{background:#1e293b;border-radius:10px;height:8px;margin-top:10px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#10b981,#34d399);transition:width 0.4s}
+.task-count{font-size:12px;color:#10b981;margin-top:6px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{flex:1;padding:8px;font-size:13px}
+.btn-task{background:linear-gradient(135deg,#8b5cf6,#7c3aed)}
+.btn-edit{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.btn-del{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.btn-export{background:linear-gradient(135deg,#10b981,#059669)}
+.btn-cancel{background:linear-gradient(135deg,#64748b,#475569)}
+.empty{text-align:center;color:#64748b;padding:30px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0f172a;border-top:2px solid #0ea5e9;padding:12px;text-align:center;font-size:12px}
+footer strong{color:#0ea5e9}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:1000;padding:15px}
+.modal-box{background:#1e293b;border-radius:14px;padding:20px;width:100%;max-width:450px;max-height:85vh;overflow-y:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modal-head h3{color:#38bdf8}
+#closeModal{width:35px;background:#ef4444;border-radius:50%;padding:5px}
+.prog{margin-bottom:15px}
+.prog span{color:#10b981;font-weight:bold}
+.add-task{display:flex;gap:8px;margin-bottom:15px}
+.add-task input{margin-bottom:0}
+.add-task button{width:50px;flex-shrink:0}
+#tList{list-style:none}
+.t-item{background:#0a1929;padding:12px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.t-item.done{opacity:0.7}
+.t-item.done .t-text{text-decoration:line-through;color:#64748b}
+.t-check{width:20px;height:20px;accent-color:#10b981}
+.t-text{flex:1;font-size:14px}
+.t-del{width:28px;background:#ef4444;border-radius:6px;padding:4px;font-size:12px}
+.login-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:#0a1929;display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-box{text-align:center;padding:40px}
+.logo{font-size:80px}
+.login-box h1{color:#0ea5e9;font-size:40px;margin:10px}
+.login-box p{color:#94a3b8;margin-bottom:30px}
+.gbtn{background:linear-gradient(135deg,#4285f4,#34a853);font-size:18px;padding:15px}
+.lbtn{position:absolute;top:10px;left:10px;width:auto;padding:8px 15px;font-size:12px;background:#ef4444}
+header{position:relative}
+.cbtn{background:linear-gradient(135deg,#64748b,#475569)}
+.ebtn{background:linear-gradient(135deg,#10b981,#059669)}
+.tsec{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #334155}
+.tsec:last-child{border-bottom:none}
+.tsec h4{color:#94a3b8;margin:10px 0;font-size:14px}

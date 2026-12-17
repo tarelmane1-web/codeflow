@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeFlow - Med Moctar El Mane</title>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<div id="login" class="login-screen">
+<div class="login-box">
+<div class="logo">🌊</div>
+<h1>CodeFlow</h1>
+<p>حيث تتدفق أفكارك إلى مشاريع حقيقية</p>
+<button id="loginBtn" class="gbtn">الدخول بـ Google</button>
+</div>
+</div>
+<div id="app" class="hidden">
+<header>
+<h1>🌊 CodeFlow</h1>
+<p id="uname">مرحباً</p>
+<button id="logoutBtn" class="lbtn">خروج</button>
+</header>
+<main>
+<section>
+<h2>➕ مشروع جديد</h2>
+<input type="hidden" id="editId">
+<input type="text" id="pName" placeholder="اسم المشروع">
+<input type="text" id="pDesc" placeholder="الوصف">
+<textarea id="pNotes" placeholder="ملاحظات"></textarea>
+<button id="addBtn">إضافة</button>
+<button id="cancelBtn" class="hidden cbtn">إلغاء</button>
+</section>
+<section>
+<h2>🤝 المشاريع المشتركة</h2>
+<div id="sharedList"></div>
+</section>
+<section>
+<h2>🔒 مشاريعي الخاصة</h2>
+<div id="privateList"></div>
+</section>
+<section>
+<button id="exportBtn" class="ebtn">📤 تصدير JSON</button>
+</section>
+</main>
+<footer><p>🌊 CodeFlow by <strong>Med Moctar El Mane</strong> © 2026</p></footer>
+<div id="taskModal" class="modal hidden">
+<div class="modal-box">
+<div class="modal-head"><h3 id="mTitle">المهام</h3><button id="closeModal">✖</button></div>
+<div class="tsec">
+<h4>🤝 مهام مشتركة</h4>
+<div class="prog"><span id="sPct">0%</span><div class="prog-bar"><div id="sFill"></div></div></div>
+<div class="add-task"><input id="sInput" placeholder="مهمة مشتركة"><button id="addShared">+</button></div>
+<ul id="sList"></ul>
+</div>
+<div class="tsec">
+<h4>🔒 مهامي الخاصة</h4>
+<div class="prog"><span id="pPct">0%</span><div class="prog-bar"><div id="pFill"></div></div></div>
+<div class="add-task"><input id="pInput" placeholder="مهمة خاصة"><button id="addPrivate">+</button></div>
+<ul id="pList"></ul>
+</div>
+</div>
+</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="app.js?v=6"></script>
+</body>
+</html>
