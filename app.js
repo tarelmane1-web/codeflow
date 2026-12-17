@@ -14,7 +14,7 @@ var curProj = null;
 
 document.getElementById('loginBtn').onclick = function(){
 var p = new firebase.auth.GoogleAuthProvider();
-auth.signInWithPopup(p).catch(function(e){alert('خطأ: '+e.message)});
+auth.signInWithRedirect(p).catch(function(e){alert('خطأ: '+e.message)});
 };
 document.getElementById('logoutBtn').onclick = function(){auth.signOut()};
 document.getElementById('copyIdBtn').onclick = function(){
@@ -24,6 +24,11 @@ alert('✅ تم نسخ معرّفك! أرسله لصديقك عبر واتساب
 }).catch(function(){prompt('انسخ معرّفك يدوياً:', user.uid);});
 };
 
+auth.getRedirectResult().then(function(result){
+  if(result.credential){
+    console.log("Login success via redirect");
+  }
+}).catch(function(e){alert("خطأ: "+e.message)});
 auth.onAuthStateChanged(function(u){
 user = u;
 if(u){
