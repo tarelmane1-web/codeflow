@@ -17,6 +17,12 @@ var p = new firebase.auth.GoogleAuthProvider();
 auth.signInWithPopup(p).catch(function(e){alert('خطأ: '+e.message)});
 };
 document.getElementById('logoutBtn').onclick = function(){auth.signOut()};
+document.getElementById('copyIdBtn').onclick = function(){
+if(!user){alert('سجّل دخول أولاً');return;}
+navigator.clipboard.writeText(user.uid).then(function(){
+alert('✅ تم نسخ معرّفك! أرسله لصديقك عبر واتساب.');
+}).catch(function(){prompt('انسخ معرّفك يدوياً:', user.uid);});
+};
 
 auth.onAuthStateChanged(function(u){
 user = u;
@@ -36,7 +42,7 @@ db.collection('projects').where('members','array-contains',user.uid).onSnapshot(
 var shared=[], priv=[];
 snap.forEach(function(doc){
 var d = doc.data(); d.id = doc.id;
-if(d.members.length>1) shared.push(d); else priv.push(d);
+if((d.members||[]).length>1) shared.push(d); else priv.push(d);
 });
 renderCards('sharedList', shared, 'shared');
 renderCards('privateList', priv, 'private');
@@ -50,17 +56,31 @@ arr.forEach(function(p){
 var sd=0, st=(p.sharedTasks||[]).length;
 (p.sharedTasks||[]).forEach(function(t){if(t.done)sd++});
 var pct = st>0?Math.round(sd/st*100):0;
+var mem=(p.members||[]).length;
 var card=document.createElement('div');
 card.className='card '+type;
 card.innerHTML='<h3>'+p.name+'</h3><p>'+(p.description||'بدون وصف')+'</p>'+
+'<p class="members">👥 '+mem+' عضو</p>'+
 '<div class="prog-bar"><div class="prog-fill" style="width:'+pct+'%"></div></div>'+
 '<p class="task-count">🤝 '+sd+'/'+st+' ('+pct+'%)</p>'+
 '<div class="actions"><button class="btn-task" onclick="openTasks(\''+p.id+'\')">المهام</button>'+
-(p.createdBy===user.uid?'<button class="btn-del" onclick="delProj(\''+p.id+'\')">حذف</button>':'')+
+(p.createdBy===user.uid?'<button class="btn-add" onclick="addMember(\''+p.id+'\')">➕ عضو</button><button class="btn-del" onclick="delProj(\''+p.id+'\')">حذف</button>':'')+
 '</div>';
 c.appendChild(card);
 });
 }
+
+window.addMember=function(id){
+var uid=prompt('الصق معرّف صديقك (الـ UID):');
+if(!uid||!uid.trim()){return;}
+uid=uid.trim();
+if(uid.length<20){alert('❌ المعرّف قصير — انسخه كاملاً من زر "📇 معرّفي"');return;}
+db.collection('projects').doc(id).update({
+members:firebase.firestore.FieldValue.arrayUnion(uid)
+}).then(function(){
+alert('✅ تمت الإضافة! صديقك سيرى المشروع في "🤝 المشاريع المشتركة".');
+}).catch(function(e){alert('خطأ: '+e.message);});
+};
 
 document.getElementById('addBtn').onclick=function(){
 var name=document.getElementById('pName').value.trim();

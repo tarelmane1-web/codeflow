@@ -60,3 +60,6 @@ header{position:relative}
 .tsec{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #334155}
 .tsec:last-child{border-bottom:none}
 .tsec h4{color:#94a3b8;margin:10px 0;font-size:14px}
+.idbtn{position:absolute;top:10px;right:10px;width:auto;padding:8px 15px;font-size:12px;background:#8b5cf6}
+.btn-add{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.members{color:#94a3b8;font-size:12px;margin:5px 0}
