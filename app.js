@@ -296,3 +296,12 @@ document.getElementById('exportBtn').onclick = function(){
     a.click();
   });
 };
+
+// تسجيل Service Worker
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/codeflow/sw.js').then(function(reg){
+    console.log('SW مسجل:', reg.scope);
+  }).catch(function(err){
+    console.log('SW فشل:', err);
+  });
+}
